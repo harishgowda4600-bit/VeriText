@@ -1,0 +1,78 @@
+{
+    "ai_model_wise": [
+        {
+            "AI_Model": "claude-sonnet-4-6",
+            "Total_Documents": 825,
+            "Correctly_Detected": 779,
+            "Missed_As_Human": 46,
+            "Detection_Rate_Percent": 94.42,
+            "Average_AI_Probability": 0.7365
+        },
+        {
+            "AI_Model": "gemini-3-flash-preview",
+            "Total_Documents": 883,
+            "Correctly_Detected": 856,
+            "Missed_As_Human": 27,
+            "Detection_Rate_Percent": 96.94,
+            "Average_AI_Probability": 0.7618
+        },
+        {
+            "AI_Model": "gpt-5.3-chat-latest",
+            "Total_Documents": 844,
+            "Correctly_Detected": 811,
+            "Missed_As_Human": 33,
+            "Detection_Rate_Percent": 96.09,
+            "Average_AI_Probability": 0.7719
+        }
+    ],
+    "human_source_wise": [
+        {
+            "Human_Source": "amazon_reviews",
+            "Total_Documents": 457,
+            "Correctly_Classified_As_Human": 438,
+            "False_Positives": 19,
+            "False_Positive_Rate_Percent": 4.16,
+            "Average_AI_Probability": 0.233
+        },
+        {
+            "Human_Source": "fineweb_edu",
+            "Total_Documents": 448,
+            "Correctly_Classified_As_Human": 426,
+            "False_Positives": 22,
+            "False_Positive_Rate_Percent": 4.91,
+            "Average_AI_Probability": 0.2775
+        },
+        {
+            "Human_Source": "news",
+            "Total_Documents": 449,
+            "Correctly_Classified_As_Human": 447,
+            "False_Positives": 2,
+            "False_Positive_Rate_Percent": 0.45,
+            "Average_AI_Probability": 0.2166
+        },
+        {
+            "Human_Source": "reddit_writing_prompts",
+            "Total_Documents": 430,
+            "Correctly_Classified_As_Human": 426,
+            "False_Positives": 4,
+            "False_Positive_Rate_Percent": 0.93,
+            "Average_AI_Probability": 0.2083
+        },
+        {
+            "Human_Source": "twitter",
+            "Total_Documents": 351,
+            "Correctly_Classified_As_Human": 341,
+            "False_Positives": 10,
+            "False_Positive_Rate_Percent": 2.85,
+            "Average_AI_Probability": 0.2189
+        },
+        {
+            "Human_Source": "yelp_reviews",
+            "Total_Documents": 418,
+            "Correctly_Classified_As_Human": 408,
+            "False_Positives": 10,
+            "False_Positive_Rate_Percent": 2.39,
+            "Average_AI_Probability": 0.2225
+        }
+    ]
+}

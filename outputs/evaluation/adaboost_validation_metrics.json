@@ -1,0 +1,10 @@
+{
+    "model": "AdaBoost + TF-IDF + Linguistic Features",
+    "training_time_seconds": 182.96,
+    "validation": {
+        "accuracy": 0.8951276102088167,
+        "precision": 0.907088122605364,
+        "recall": 0.8801115241635687,
+        "f1_score": 0.8933962264150943
+    }
+}

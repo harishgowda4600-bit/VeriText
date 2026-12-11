@@ -1,0 +1,5 @@
+{
+    "brier_score": 0.06923,
+    "validation_documents": 2155,
+    "calibration_bins": 10
+}

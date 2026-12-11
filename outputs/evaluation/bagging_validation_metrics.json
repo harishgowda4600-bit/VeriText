@@ -1,0 +1,10 @@
+{
+    "model": "Bagging + TF-IDF + Linguistic Features",
+    "training_time_seconds": 14.63,
+    "validation": {
+        "accuracy": 0.9587006960556844,
+        "precision": 0.9642521166509878,
+        "recall": 0.9526022304832714,
+        "f1_score": 0.9583917718560074
+    }
+}

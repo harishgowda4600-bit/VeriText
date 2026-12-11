@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Detection Result | VeriText{% endblock %}
+{% block breadcrumb %}Detection Result{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Analysis Result</h1>
+    <p>Classification completed by the VeriText Random Forest + Sigmoid model.</p>
+</div>
+
+
+{% if result.status == 'insufficient_text' %}
+
+<div class="card result-card">
+
+    <div class="result-icon result-warning">!</div>
+
+    <h2>Insufficient Text</h2>
+
+    <p>
+        The submitted content does not meet the minimum
+        word requirement for reliable analysis.
+    </p>
+
+    <div class="notice-box notice-warning">
+        <strong>{{ result.message }}</strong>
+        <div>
+            Current word count: <strong>{{ result.word_count }}</strong> ·
+            Minimum required: <strong>30 words</strong>
+        </div>
+    </div>
+
+    <a href="{{ url_for('analyze') }}" class="btn btn-primary">
+        Analyze More Text →
+    </a>
+
+</div>
+
+
+{% else %}
+
+{% set ai_pct = [[result.ai_probability, 0]|max, 100]|min %}
+{% set human_pct = [[result.human_probability, 0]|max, 100]|min %}
+
+<div class="card result-card">
+
+    {% if result.prediction == 'AI-generated' %}
+
+        <div class="result-icon result-ai">✦</div>
+
+        <h2 class="text-ai">AI-Generated Content</h2>
+
+        <p>
+            The model classified this content as AI-generated.
+        </p>
+
+    {% else %}
+
+        <div class="result-icon result-human">✓</div>
+
+        <h2 class="text-human">Human-Written Content</h2>
+
+        <p>
+            The model classified this content as human-written.
+        </p>
+
+    {% endif %}
+
+
+    <div class="analyzed-doc-pill">
+        <span>ANALYZED DOCUMENT</span>
+        <strong>{{ filename }}</strong>
+    </div>
+
+
+    <div class="probability-grid">
+
+        <div class="probability-item">
+
+            <div class="probability-header">
+                <span>AI Probability (calibrated)</span>
+                <span class="badge badge-ai">Class 1</span>
+            </div>
+
+            <h3 class="text-ai">
+                {{ "%.2f"|format(ai_pct) }}%
+            </h3>
+
+            <div class="progress-track">
+                <div class="progress-fill progress-fill-ai"
+                     style="width: {{ '%.2f'|format(ai_pct) }}%;">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="probability-item">
+
+            <div class="probability-header">
+                <span>Human Probability (calibrated)</span>
+                <span class="badge badge-human">Class 0</span>
+            </div>
+
+            <h3 class="text-human">
+                {{ "%.2f"|format(human_pct) }}%
+            </h3>
+
+            <div class="progress-track">
+                <div class="progress-fill progress-fill-human"
+                     style="width: {{ '%.2f'|format(human_pct) }}%;">
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="stats-grid" style="margin-top:22px;">
+
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">▤</div></div>
+        <div class="stat-value">{{ result.word_count }}</div>
+        <div class="stat-label">Total Words</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">¶</div></div>
+        <div class="stat-value">{{ result.character_count }}</div>
+        <div class="stat-label">Total Characters</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">◈</div></div>
+        <div class="stat-value" style="font-size:19px;">RF + Sigmoid</div>
+        <div class="stat-label">
+            Raw RF AI score: {{ "%.2f"|format(result.raw_ai_probability) }}%
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top"><div class="stat-icon">✓</div></div>
+        <div class="stat-value" style="font-size:21px; color:var(--green);">Completed</div>
+        <div class="stat-label">Analysis Status</div>
+    </div>
+
+</div>
+
+
+<div class="card">
+
+    <div class="card-title">About This Result</div>
+
+    <p class="muted-paragraph">
+        This classification is generated exclusively by the VeriText
+        Random Forest model using 10,000 TF-IDF features and 20 linguistic
+        features (10,020 total dimensions) with logit-space sigmoid
+        probability calibration. The displayed probabilities are calibrated
+        model estimates, not proof of authorship.
+    </p>
+
+</div>
+
+
+<div class="action-bar">
+
+    <a href="{{ url_for('analyze') }}" class="btn btn-primary">
+        + New Analysis
+    </a>
+
+    <a href="{{ url_for('history') }}" class="btn btn-outline">
+        View Prediction History →
+    </a>
+
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">
+        Dashboard
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

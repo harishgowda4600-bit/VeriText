@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}New Analysis | VeriText{% endblock %}
+{% block breadcrumb %}New Analysis{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>New Content Analysis</h1>
+    <p>Upload a document or paste text directly to classify it with the VeriText model.</p>
+</div>
+
+
+<div class="analysis-layout">
+
+    <!-- DOCUMENT UPLOAD -->
+
+    <div class="card">
+
+        <div class="card-title">Upload Document</div>
+
+        <div class="card-subtitle">
+            Extract text from documents and images before running the model.
+        </div>
+
+        <form method="POST"
+              action="{{ url_for('analyze') }}"
+              enctype="multipart/form-data"
+              id="extractForm"
+              style="margin-top:22px;">
+
+            <label for="fileInput" class="upload-zone" id="uploadZone">
+
+                <div class="upload-icon">⇧</div>
+
+                <h3>Choose or drop a file to upload</h3>
+
+                <p>
+                    Click here to browse your device<br>
+                    or drag and drop a supported file (max 10 MB).
+                </p>
+
+                <p class="supported-formats">
+                    PDF · DOC · DOCX · PNG · JPG · JPEG · WEBP
+                </p>
+
+                <div class="file-name" id="fileName"></div>
+
+            </label>
+
+            <input
+                type="file"
+                id="fileInput"
+                name="file"
+                class="file-input"
+                accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp"
+                required
+            >
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    data-loading-text="Extracting Text..."
+                    style="width:100%; margin-top:18px;">
+                Extract Text →
+            </button>
+
+        </form>
+
+        <div class="info-callout">
+            <strong>Supported Extraction</strong>
+
+            <p>
+                PDF text extraction with OCR fallback for scanned pages,
+                Word document (.doc/.docx) extraction, and image-based OCR.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- TEXT INPUT / EXTRACTION PREVIEW -->
+
+    <div class="card">
+
+        <div class="card-title">Text Input &amp; Model Prediction</div>
+
+        <div class="card-subtitle">
+            Review or paste text, then submit to run the Random Forest + Sigmoid model.
+        </div>
+
+        <form method="POST" action="{{ url_for('predict') }}" id="predictForm">
+
+            <label class="form-label" for="analysisText" style="margin-top:22px;">
+                Extracted or Pasted Text
+                {% if filename %}
+                    <span class="filename-chip" id="activeFilenameChip">{{ filename }}</span>
+                {% endif %}
+            </label>
+
+            <textarea
+                id="analysisText"
+                name="text"
+                class="text-area"
+                placeholder="Extracted text will appear here after uploading a document. You can also paste your text directly..."
+                required
+            >{{ extracted_text or '' }}</textarea>
+
+            <input
+                type="hidden"
+                id="filenameInput"
+                name="filename"
+                value="{{ filename or 'Pasted Text' }}"
+            >
+
+            <div class="counter-row">
+                <div class="counter-group">
+                    <span class="word-counter" id="wordCount">0 words</span>
+                    <span class="word-counter">·</span>
+                    <span class="word-counter" id="characterCount">0 characters</span>
+                </div>
+
+                <span class="readiness-pill readiness-empty" id="wordReadiness">
+                    Min 30 words required
+                </span>
+            </div>
+
+            <div class="notice-box notice-warning" style="margin:16px 0 0; text-align:left;">
+                Minimum requirement: 30 words. Text shorter than 30 words is flagged as
+                insufficient for reliable model prediction.
+            </div>
+
+            <div class="form-actions">
+
+                <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="clearAnalysisText();">
+                    Clear Text
+                </button>
+
+                <button type="submit"
+                        class="btn btn-primary"
+                        data-loading-text="Running Model...">
+                    Analyze Content →
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

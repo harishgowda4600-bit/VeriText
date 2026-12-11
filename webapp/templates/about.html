@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}About VeriText | VeriText{% endblock %}
+{% block breadcrumb %}About VeriText{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>About VeriText</h1>
+    <p>Understanding the purpose, capabilities and technology behind VeriText.</p>
+</div>
+
+<div class="card about-hero">
+    <div class="about-brand-mark">
+        Veri<span>Text</span>
+    </div>
+
+    <h2>AI Text Detection System</h2>
+
+    <p>
+        VeriText is a machine learning-based web application designed to
+        analyze written content and estimate whether it is AI-generated
+        or human-written.
+    </p>
+</div>
+
+<div class="content-grid">
+
+    <div class="card">
+        <div class="card-title">Our Purpose</div>
+        <p class="muted-paragraph">
+            The purpose of VeriText is to provide an accessible platform
+            for examining text using machine learning techniques.
+            It combines text feature extraction, linguistic analysis
+            and classification to generate calibrated prediction results.
+        </p>
+    </div>
+
+    <div class="card">
+        <div class="card-title">Our Approach</div>
+        <p class="muted-paragraph">
+            VeriText uses TF-IDF text representation, 20 linguistic stylometric
+            features, a Random Forest classification model, and logit-space sigmoid
+            calibration to produce predictions and probability estimates.
+        </p>
+    </div>
+
+</div>
+
+<div class="card">
+    <div class="card-title">Application Features</div>
+    <div class="card-subtitle">Core capabilities built into the VeriText workspace</div>
+
+    <div class="feature-grid">
+
+        <div class="feature-item">
+            <div class="feature-icon">01</div>
+            <strong>Text Analysis</strong>
+            <p>Analyze pasted text and generate an AI-generated or human-written prediction.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">02</div>
+            <strong>Document Extraction</strong>
+            <p>Extract readable content from PDF, DOC and DOCX files before classification.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">03</div>
+            <strong>Image Text Extraction</strong>
+            <p>Use Tesseract OCR to extract text from PNG, JPG, JPEG, and WEBP images.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">04</div>
+            <strong>Prediction History</strong>
+            <p>Review and manage previously generated prediction records stored in SQLite.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">05</div>
+            <strong>Calibrated Probabilities</strong>
+            <p>View sigmoid-calibrated AI-generated and human-written probability estimates.</p>
+        </div>
+
+        <div class="feature-item">
+            <div class="feature-icon">06</div>
+            <strong>Model Transparency</strong>
+            <p>Inspect the model architecture, dataset splits, and evaluation metrics.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">Technology Stack</div>
+    <div class="card-subtitle">Backend, machine learning, and frontend components</div>
+
+    <div class="detail-list">
+        <div class="detail-row">
+            <span>Programming Language</span>
+            <strong>Python</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Web Framework</span>
+            <strong>Flask</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Machine Learning</span>
+            <strong>Scikit-learn (Random Forest + Sigmoid Calibration)</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Text Processing</span>
+            <strong>TF-IDF and 20 Linguistic Features</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Document Processing</span>
+            <strong>PyMuPDF and python-docx</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Image Text Recognition</span>
+            <strong>Tesseract OCR</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Database</span>
+            <strong>SQLite</strong>
+        </div>
+
+        <div class="detail-row">
+            <span>Frontend</span>
+            <strong>HTML, CSS and JavaScript</strong>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

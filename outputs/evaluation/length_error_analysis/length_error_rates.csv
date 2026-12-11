@@ -1,0 +1,9 @@
+Class,Length_Group,Total_Documents,Errors,Error_Type,Error_Rate_Percent
+AI-generated,Short,944,59,False Negatives,6.25
+AI-generated,Medium,753,29,False Negatives,3.85
+AI-generated,Long,589,13,False Negatives,2.21
+AI-generated,Very Long,266,5,False Negatives,1.88
+Human-written,Short,941,41,False Positives,4.36
+Human-written,Medium,734,18,False Positives,2.45
+Human-written,Long,616,7,False Positives,1.14
+Human-written,Very Long,262,1,False Positives,0.38

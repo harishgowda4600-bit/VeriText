@@ -1,0 +1,10 @@
+{
+    "model": "Random Forest + TF-IDF + Linguistic Features",
+    "training_time_seconds": 37.51,
+    "validation": {
+        "accuracy": 0.9689095127610209,
+        "precision": 0.9754948162111216,
+        "recall": 0.9618959107806692,
+        "f1_score": 0.9686476368741226
+    }
+}

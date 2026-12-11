@@ -1,0 +1,4 @@
+AI_Model,Total_Documents,Correctly_Detected,Missed_As_Human,Detection_Rate_Percent,Average_AI_Probability
+claude-sonnet-4-6,825,779,46,94.42,0.7365
+gemini-3-flash-preview,883,856,27,96.94,0.7618
+gpt-5.3-chat-latest,844,811,33,96.09,0.7719

@@ -1,0 +1,13 @@
+scikit-learn
+scipy
+pandas
+numpy
+pyarrow
+joblib
+flask
+pymupdf
+pytesseract
+Pillow
+python-docx
+matplotlib
+seaborn

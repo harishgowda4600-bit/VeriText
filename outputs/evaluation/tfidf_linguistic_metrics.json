@@ -1,0 +1,16 @@
+{
+    "model": "TF-IDF + Linguistic Features + Extra Trees",
+    "training_time_seconds": 37.13,
+    "validation": {
+        "accuracy": 0.9610208816705337,
+        "precision": 0.9778420038535646,
+        "recall": 0.9433085501858736,
+        "f1_score": 0.9602649006622517
+    },
+    "test": {
+        "accuracy": 0.9580803134182174,
+        "precision": 0.9802793755135579,
+        "recall": 0.9349529780564263,
+        "f1_score": 0.9570798235058163
+    }
+}

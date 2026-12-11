@@ -1,0 +1,7 @@
+Human_Source,Total_Documents,Correctly_Classified_As_Human,False_Positives,False_Positive_Rate_Percent,Average_AI_Probability
+amazon_reviews,457,438,19,4.16,0.233
+fineweb_edu,448,426,22,4.91,0.2775
+news,449,447,2,0.45,0.2166
+reddit_writing_prompts,430,426,4,0.93,0.2083
+twitter,351,341,10,2.85,0.2189
+yelp_reviews,418,408,10,2.39,0.2225

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}VeriText{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>VeriText</h2>
+                <span>AI Content Intelligence</span>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-link {% if page == 'dashboard' %}active{% endif %}">
+                <span class="nav-icon">▦</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('analyze') }}"
+               class="nav-link {% if page == 'analyze' %}active{% endif %}">
+                <span class="nav-icon">＋</span>
+                New Analysis
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="nav-link {% if page == 'history' %}active{% endif %}">
+                <span class="nav-icon">◷</span>
+                Prediction History
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <p class="nav-heading">INFORMATION</p>
+
+            <a href="{{ url_for('model_details') }}"
+               class="nav-link {% if page == 'model' %}active{% endif %}">
+                <span class="nav-icon">◈</span>
+                Model Details
+            </a>
+
+            <a href="{{ url_for('about') }}"
+               class="nav-link {% if page == 'about' %}active{% endif %}">
+                <span class="nav-icon">ⓘ</span>
+                About VeriText
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>System Ready</strong>
+                    <small>RF + Sigmoid engine active</small>
+                </div>
+            </div>
+
+            <p class="sidebar-footer">VeriText © 2026</p>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    <span>VeriText</span>
+                    <span class="breadcrumb-divider">/</span>
+                    <strong>{% block breadcrumb %}Dashboard{% endblock %}</strong>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="model-pill">Random Forest · 10,020 features</span>
+                <div class="user-avatar">VT</div>
+            </div>
+
+        </header>
+
+
+        <section class="page-container">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            <span>{{ message }}</span>
+                            <button type="button" onclick="this.parentElement.remove()" aria-label="Dismiss">×</button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

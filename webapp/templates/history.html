@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block title %}Prediction History | VeriText{% endblock %}
+{% block breadcrumb %}Prediction History{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+    <h1>Prediction History</h1>
+    <p>View and manage your previous content detection analyses.</p>
+</div>
+
+
+<div class="card">
+
+    <div class="card-header-row">
+
+        <div>
+            <div class="card-title">All Analysis Records</div>
+
+            <div class="card-subtitle">
+                {{ history|length }} record{{ '' if history|length == 1 else 's' }} available
+            </div>
+        </div>
+
+        <a href="{{ url_for('analyze') }}" class="btn btn-primary">
+            + New Analysis
+        </a>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Document</th>
+                    <th>Prediction</th>
+                    <th>AI Probability</th>
+                    <th>Human Probability</th>
+                    <th>Words</th>
+                    <th>Date &amp; Time</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+
+            <tbody>
+
+                {% for record in history %}
+
+                <tr>
+
+                    <td class="muted-cell">#{{ record.id }}</td>
+
+                    <td style="font-weight:700; max-width:220px; overflow:hidden; text-overflow:ellipsis;">
+                        {{ record.filename }}
+                    </td>
+
+
+                    <td>
+
+                        {% if record.status == 'insufficient_text' %}
+
+                            <span class="badge badge-neutral">
+                                Insufficient Text
+                            </span>
+
+                        {% elif record.prediction == 'AI-generated' %}
+
+                            <span class="badge badge-ai">
+                                AI-generated
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge badge-human">
+                                Human-written
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        {% if record.ai_probability is not none %}
+                            <span class="prob-value text-ai">
+                                {{ "%.2f"|format(record.ai_probability) }}%
+                            </span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>
+                        {% if record.human_probability is not none %}
+                            <span class="prob-value text-human">
+                                {{ "%.2f"|format(record.human_probability) }}%
+                            </span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+
+                    <td>{{ record.word_count }}</td>
+
+                    <td class="muted-cell">{{ record.created_at }}</td>
+
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('remove_history', record_id=record.id) }}"
+                            onsubmit="return confirmDelete();"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn btn-danger-outline"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8" class="empty-table-cell">
+
+                        <div class="empty-icon">◷</div>
+
+                        <strong>No Prediction History</strong>
+
+                        <p>Your completed analyses will appear here.</p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

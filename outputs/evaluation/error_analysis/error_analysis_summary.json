@@ -1,0 +1,19 @@
+{
+    "total_documents": 5105,
+    "total_errors": 173,
+    "false_negatives": 106,
+    "false_positives": 67,
+    "false_negative_models": {
+        "claude-sonnet-4-6": 46,
+        "gpt-5.3-chat-latest": 33,
+        "gemini-3-flash-preview": 27
+    },
+    "false_positive_sources": {
+        "fineweb_edu": 22,
+        "amazon_reviews": 19,
+        "yelp_reviews": 10,
+        "twitter": 10,
+        "reddit_writing_prompts": 4,
+        "news": 2
+    }
+}

@@ -1,0 +1,34 @@
+[
+    {
+        "document_length": "Short (1-100)",
+        "document_count": 1885,
+        "accuracy": 0.946949602122016,
+        "precision": 0.9557235421166307,
+        "recall": 0.9375,
+        "f1_score": 0.946524064171123
+    },
+    {
+        "document_length": "Medium (101-300)",
+        "document_count": 1487,
+        "accuracy": 0.968392737054472,
+        "precision": 0.9757412398921833,
+        "recall": 0.9614873837981408,
+        "f1_score": 0.968561872909699
+    },
+    {
+        "document_length": "Long (301-600)",
+        "document_count": 1205,
+        "accuracy": 0.983402489626556,
+        "precision": 0.9879931389365352,
+        "recall": 0.9779286926994907,
+        "f1_score": 0.9829351535836177
+    },
+    {
+        "document_length": "Very Long (600+)",
+        "document_count": 528,
+        "accuracy": 0.9886363636363636,
+        "precision": 0.9961832061068703,
+        "recall": 0.981203007518797,
+        "f1_score": 0.9886363636363636
+    }
+]
